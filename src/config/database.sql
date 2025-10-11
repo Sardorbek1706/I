@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS users (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(100),
+  email VARCHAR(100) UNIQUE NOT NULL,
+  password TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS boards (
+  id SERIAL PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  columns JSON
+);
+
+CREATE TABLE IF NOT EXISTS tasks (
+  id SERIAL PRIMARY KEY,
+  title VARCHAR(255),
+  "order" INT,
+  description TEXT,
+  "userId" INT REFERENCES users(id) ON DELETE SET NULL,
+  "boardId" INT REFERENCES boards(id) ON DELETE CASCADE,
+  "columnId" INT
+);
